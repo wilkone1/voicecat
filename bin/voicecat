@@ -1,0 +1,24 @@
+#!/bin/sh
+# VoiceCat launcher: Claude Code in a tmux session + the wake-word listener.
+#   voicecat              start (or re-attach) Claude Code with the listener running
+#   voicecat -c           any args after "voicecat" go to claude (e.g. -c to continue)
+#   voicecat stop         stop the listener
+#   voicecat log          follow the listener log
+DATA="${VOICECAT_HOME:-$HOME/.local/share/voicecat}"
+PY="$DATA/venv/bin/python"
+APP="$DATA/app/listener.py"
+LOG="$HOME/.local/state/voicecat/listener.log"
+SESSION=$("$PY" -c "import sys; sys.path.insert(0,'$DATA/app'); import common; print(common.load()['tmux_session'])" 2>/dev/null)
+SESSION="${SESSION:-voicecat}"
+
+case "$1" in
+  stop) pkill -f "$APP" && echo "listener stopped" || echo "listener wasn't running"; exit 0 ;;
+  log)  exec tail -f "$LOG" ;;
+esac
+
+[ -x "$PY" ] && [ -f "$APP" ] || { echo "Run /voicecat:setup with the listener option in Claude Code first."; exit 1; }
+if ! pgrep -f "$APP" >/dev/null; then
+  mkdir -p "$(dirname "$LOG")"
+  nohup "$PY" "$APP" >/dev/null 2>&1 &
+fi
+exec tmux new-session -A -s "$SESSION" claude "$@"

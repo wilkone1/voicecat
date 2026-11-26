@@ -1,0 +1,10 @@
+{
+  "name": "voicecat",
+  "version": "1.0.0",
+  "description": "Claude Code talks back. Replies are read aloud with a local Piper voice, plus an optional hands-free wake word. Nothing leaves your machine.",
+  "author": { "name": "740ft", "url": "https://github.com/wilkone1" },
+  "homepage": "https://github.com/wilkone1/voicecat",
+  "repository": "https://github.com/wilkone1/voicecat",
+  "license": "MIT",
+  "keywords": ["voice", "tts", "speech", "accessibility", "piper", "wake-word", "local"]
+}

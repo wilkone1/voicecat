@@ -1,0 +1,15 @@
+{
+  "name": "740ft",
+  "description": "740ft's Claude Code plugins.",
+  "owner": {
+    "name": "740ft",
+    "url": "https://github.com/wilkone1"
+  },
+  "plugins": [
+    {
+      "name": "voicecat",
+      "source": "./",
+      "description": "Claude Code talks back. Replies are read aloud with a local Piper voice, plus an optional hands-free wake word."
+    }
+  ]
+}
